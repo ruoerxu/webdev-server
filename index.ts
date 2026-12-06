@@ -12,6 +12,8 @@ import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
 import Hello from "./Hello";
 import Lab5 from "./Lab5/index";
 import Lab6 from "./Lab6/routes";
+import QuizRoutes from "./Kambaz/Quizzes/routes";
+import AttemptRoutes from "./Kambaz/Attempts/routes";
 
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING ||
@@ -45,4 +47,6 @@ EnrollmentRoutes(app);
 Lab5(app);
 Lab6(app);
 Hello(app);
+QuizRoutes(app);
+AttemptRoutes(app);
 app.listen(process.env.PORT || 4000);

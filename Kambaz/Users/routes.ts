@@ -52,6 +52,7 @@ export default function UserRoutes(app) {
   const updateUser = async (req, res) => {
     const { userId } = req.params;
     const userUpdates = req.body;
+    if (!userUpdates.password) delete userUpdates.password; // blank = keep current password
     await dao.updateUser(userId, userUpdates);
     const updatedUser = await dao.findUserById(userId);
     const currentUser = req.session["currentUser"];
@@ -60,7 +61,7 @@ export default function UserRoutes(app) {
     }
     res.json(updatedUser);
   };
-    const findUserById = async (req, res) => {
+  const findUserById = async (req, res) => {
     const user = await dao.findUserById(req.params.userId);
     res.json(user);
   };
